@@ -25,6 +25,8 @@ require("lazy").setup({
   -- colorscheme for installs
   install = { colorscheme = { "onedark", "habamax" } },
 
+  rocks = { enabled = false },
+
   performance = {
     rtp = {
       -- disable some rtp plugins

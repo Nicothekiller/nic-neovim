@@ -1,10 +1,22 @@
+local function get_args(config)
+  local args = type(config.args) == "table" and table.concat(config.args, " ") or config.args or ""
+  local input = vim.fn.input("Run with args: ", args)
+  if input == "" then
+    return config
+  end
+  config = vim.deepcopy(config)
+  config.args = vim.split(input, "%s+", { trimempty = true })
+  return config
+end
+
 return {
   {
     "jay-babu/mason-nvim-dap.nvim",
+    version = "*",
     lazy = true,
     dependencies = {
       "mfussenegger/nvim-dap",
-      "williamboman/mason.nvim",
+      "mason-org/mason.nvim",
     },
     opts = {},
   },

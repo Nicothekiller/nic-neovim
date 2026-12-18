@@ -3,10 +3,10 @@ return {
     "saghen/blink.cmp",
     event = "VeryLazy",
     -- optional: provides snippets for the snippet source
-    dependencies = { "L3MON4D3/LuaSnip", "rafamadriz/friendly-snippets", "zyllus17/flutter-snippets" },
+    dependencies = { "L3MON4D3/LuaSnip", "rafamadriz/friendly-snippets" },
 
     -- use a release tag to download pre-built binaries
-    version = "1.*",
+    version = "*",
     -- AND/OR build from source, requires nightly: https://rust-lang.github.io/rustup/concepts/channels.html#working-with-nightly-rust
     -- build = 'cargo build --release',
     -- If you use nix, you can build from source using latest nightly rust with:
@@ -67,6 +67,7 @@ return {
   },
   {
     "folke/lazydev.nvim",
+    version = "*",
     ft = "lua", -- only load on lua files
     opts = {
       library = {
@@ -79,15 +80,12 @@ return {
   {
     "L3MON4D3/LuaSnip",
     -- follow latest release.
-    -- version = "v2.*", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
+    version = "*",
     -- install jsregexp (optional!).
     build = "make install_jsregexp",
-    init = function()
+    config = function()
       -- load snippets from path/of/your/nvim/config/my-cool-snippets
       require("luasnip.loaders.from_vscode").lazy_load()
-      require("luasnip.loaders.from_vscode").lazy_load({
-        paths = { vim.fn.stdpath("data") .. "/lazy/flutter-snippets" },
-      })
     end,
   },
 }

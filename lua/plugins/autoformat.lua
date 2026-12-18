@@ -9,7 +9,7 @@ return {
         function()
           require("conform").format({
             async = true,
-            lsp_fallback = true,
+            lsp_format = "fallback",
           })
         end,
         mode = "",
@@ -25,7 +25,7 @@ return {
         local disable_filetypes = { c = true, cpp = true }
         return {
           timeout_ms = 500,
-          lsp_fallback = not disable_filetypes[vim.bo[bufnr].filetype],
+          lsp_format = not disable_filetypes[vim.bo[bufnr].filetype] and "fallback" or "never",
         }
       end,
       formatters_by_ft = {
@@ -34,7 +34,7 @@ return {
         c = { "clang-format" },
         java = { "clang-format" },
         -- Conform can also run multiple formatters sequentially
-        python = { "black" },
+        python = { "ruff_format" },
         rust = { "rustfmt" },
         typst = { "typstyle" }
         --

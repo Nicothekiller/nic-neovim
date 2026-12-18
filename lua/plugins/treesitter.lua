@@ -3,44 +3,34 @@ return {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
     build = ":TSUpdate",
-    opts = function()
-      local opts = {
-        ensure_installed = {
-          "bash",
-          "c",
-          "diff",
-          "html",
-          "lua",
-          "luadoc",
-          "markdown",
-          "markdown_inline",
-          "query",
-          "vim",
-          "vimdoc",
-          "python",
-        },
-        -- Autoinstall languages that are not installed
-        highlight = {
-          enable = true,
-          -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-          --  If you are experiencing weird indenting issues, add the language to
-          --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-          additional_vim_regex_highlighting = { "ruby" },
-        },
-        indent = { enable = true, disable = { "ruby" } },
-      }
-      return opts
-    end,
-    config = function(_, opts)
+    config = function()
       local TS = require("nvim-treesitter")
 
-      -- setup treesitter
-      TS.setup(opts)
+      TS.setup({})
 
-      vim.api.nvim_create_autocmd("BufReadPost", {
-        pattern = "*",
-        callback = function()
-          pcall(vim.treesitter.start)
+      TS.install({
+        "bash",
+        "c",
+        "diff",
+        "html",
+        "lua",
+        "luadoc",
+        "markdown",
+        "markdown_inline",
+        "query",
+        "vim",
+        "vimdoc",
+        "python",
+      })
+
+      local indent_disable = { ruby = true }
+
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function(ev)
+          local ok = pcall(vim.treesitter.start, ev.buf)
+          if ok and not indent_disable[vim.bo[ev.buf].filetype] then
+            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
         end,
       })
     end,

@@ -1,5 +1,6 @@
 return {
   "neovim/nvim-lspconfig",
+  version = "*",
   event = "VeryLazy",
   keys = {
     {
@@ -31,8 +32,10 @@ return {
     },
     {
       "<leader>cC",
-      vim.lsp.codelens.refresh,
-      desc = "Refresh & Display Codelens",
+      function()
+        vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+      end,
+      desc = "Toggle Codelens",
       mode = { "n" },
     },
     {

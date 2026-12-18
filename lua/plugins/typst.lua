@@ -1,6 +1,6 @@
 return {
   "chomosuke/typst-preview.nvim",
   ft = "typst",
-  version = "1.*",
+  version = "*",
   opts = {}, -- lazy.nvim will implicitly calls `setup {}`
 }

@@ -1,18 +1,19 @@
 return {
   {
     "navarasu/onedark.nvim",
-    lazy = true,
+    version = "*",
+    lazy = false,
     priority = 1000, -- Make sure to load this before all the other start plugins.
-
-    init = function()
+    config = function()
       require("onedark").load()
 
       -- You can configure highlights by doing something like:
       vim.cmd.hi("Comment gui=none")
-    end, -- Highlight todo, notes, etc in comments
+    end,
   },
   {
     "folke/todo-comments.nvim",
+    version = "*",
     event = "VimEnter",
     dependencies = { "nvim-lua/plenary.nvim" },
     opts = { signs = false },

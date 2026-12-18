@@ -1,10 +1,12 @@
 -- lazy.nvim
 return {
   "folke/snacks.nvim",
+  version = "*",
   lazy = false,
   priority = 1000,
   opts = {
     picker = {
+      ui_select = true,
       sources = {
         gh_issue = {
           -- your gh_issue picker configuration comes here
@@ -22,10 +24,11 @@ return {
     indent = {},
     lazygit = {},
     notifier = {},
-    notify = {},
+    quickfile = {},
     statuscolumn = {},
     dashboard = {},
     gh = {},
+    words = {},
   },
   keys = {
     -- Top Pickers & Explorer
@@ -42,13 +45,6 @@ return {
         Snacks.picker.buffers()
       end,
       desc = "Buffers",
-    },
-    {
-      "<leader>fg",
-      function()
-        Snacks.picker.grep()
-      end,
-      desc = "Grep",
     },
     {
       "<leader>f:",
@@ -215,13 +211,6 @@ return {
         Snacks.picker.autocmds()
       end,
       desc = "Autocmds",
-    },
-    {
-      "<leader>sb",
-      function()
-        Snacks.picker.lines()
-      end,
-      desc = "Buffer Lines",
     },
     {
       "<leader>sc",
@@ -405,7 +394,7 @@ return {
       function()
         Snacks.lazygit()
       end,
-      desc = "LSP Workspace Symbols",
+      desc = "Lazygit",
     },
     {
       "<leader>gi",
