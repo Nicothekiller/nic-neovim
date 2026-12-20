@@ -31,6 +31,12 @@ vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right win
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
+-- Clear native multicursors with Alt/Meta+l (avoids conflict with <C-l> window navigation)
+vim.keymap.set("n", "<M-l>", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear multicursors" })
+
 -- terminal vertical con alt+t y comentarios para horizontal
 vim.keymap.set({ "n", "t" }, "<M-t>", ":vertical terminal<cr>i", { desc = "vertical terminal" })
 
